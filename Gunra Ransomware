@@ -1,0 +1,202 @@
+# Threat Intelligence Report: Gunra Ransomware
+
+**Research Category:** Ransomware Threat Intelligence  
+**Threat Name:** Gunra Ransomware  
+**First Observed:** April 2025  
+**Latest Major Advisory:** 10 August 2026  
+**Target:** Organizations across multiple industries  
+**Research Type:** Threat Actor and Malware Analysis  
+**Primary Source:** CISA and FBI Joint Cybersecurity Advisory AA26-222A
+
+## 1. Executive Summary
+
+Gunra is a ransomware operation first observed in April 2025. It expanded into a Ransomware-as-a-Service (RaaS) affiliate program in 2026.
+
+Gunra uses a double-extortion method. It steals sensitive information and encrypts victims' files. It then threatens to publish the stolen information if the victim does not pay the ransom.
+
+The FBI and CISA published a joint cybersecurity advisory on 10 August 2026 to provide information about Gunra's activities, indicators of compromise and recommended security measures.
+
+## 2. Threat Overview
+
+Gunra operates through a Ransomware-as-a-Service model.
+
+In this model, ransomware operators provide malware and related services to affiliates. Affiliates conduct attacks and share a portion of the ransom profits.
+
+The FBI reported that Gunra also used the branding alias Golden Community.
+
+The operation has been associated with attacks against organizations in sectors such as:
+
+- Healthcare.
+- Financial services.
+- Government.
+- Manufacturing.
+- Transportation.
+- Utilities.
+- Education.
+- Retail.
+
+## 3. Attack Methodology
+
+Based on the joint CISA and FBI advisory, Gunra activity includes the following stages:
+
+### Stage 1: Initial Access
+
+Attackers gain access to organizational networks by exploiting vulnerabilities in internet-facing systems, including firewall and VPN appliances.
+
+The advisory identifies:
+- CVE-2024-55591
+- CVE-2025-24472
+
+### Stage 2: Account and Credential Abuse
+
+Attackers may use compromised accounts, default credentials and other weaknesses in authentication controls to gain access.
+
+### Stage 3: Lateral Movement
+
+Attackers use tools such as Impacket to move between systems through network protocols such as SMB.
+
+### Stage 4: Discovery and Collection
+
+Attackers identify important files and collect sensitive organizational information before encryption.
+
+### Stage 5: Data Exfiltration
+
+Stolen information is transferred outside the victim's network.
+
+### Stage 6: File Encryption
+
+Gunra encrypts files and disrupts access to important organizational data.
+
+### Stage 7: Double Extortion
+
+Attackers threaten to publish the stolen information if the victim does not pay the ransom.
+
+## 4. Important Technical Concepts
+
+### Ransomware-as-a-Service (RaaS)
+
+RaaS is a business model in which ransomware operators provide malware and services to other cybercriminals.
+
+Affiliates conduct attacks and share the profits.
+
+### Double Extortion
+
+Double extortion means attackers use two methods of pressure:
+
+1. Encrypting the victim's files.
+2. Threatening to publish stolen information.
+
+### Lateral Movement
+
+Lateral movement means an attacker moves from one compromised computer or account to other systems inside an organization.
+
+### Data Exfiltration
+
+Data exfiltration means transferring information from a victim's network to an external location without authorization.
+
+## 5. Indicators of Compromise (IOCs)
+
+IOCs are technical signs that may help security analysts identify malicious activity.
+
+Important categories to investigate in the Gunra advisory include:
+
+- Suspicious IP addresses.
+- Malicious domains.
+- File hashes.
+- Suspicious files and ransom notes.
+- Unusual network connections.
+- Unexpected administrative account activity.
+- Evidence of log deletion and backup disruption.
+
+**Important:** Exact IOC values should be extracted from the official CISA advisory's STIX or JSON attachment and checked against the original source before being used in security monitoring.
+
+## 6. MITRE ATT&CK Mapping
+
+The CISA advisory maps reported Gunra activity to MITRE ATT&CK techniques.
+
+| Activity | Technique ID |
+|---|---|
+| Exploiting public-facing applications | T1190 |
+| External remote services | T1133 |
+| Valid accounts | T1078 |
+| SMB-based lateral movement | T1021.002 |
+| File and directory discovery | T1083 |
+| Data from local systems | T1005 |
+| Data encrypted for impact | T1486 |
+
+These mappings describe reported attacker behaviours, not necessarily every technique used in every Gunra incident.
+
+## 7. Impact
+
+Gunra can create serious problems for organizations.
+
+Its possible impact includes:
+
+- Loss of access to important business files.
+- Theft of confidential information.
+- Financial losses.
+- Disruption of business operations.
+- Damage to organizational reputation.
+- Difficulties recovering data when backups are affected.
+
+The advisory describes an incident where backup and archived data at a primary data centre and disaster recovery centre were deleted, preventing restoration.
+
+## 8. Prevention and Mitigation
+
+Organizations should follow these security measures:
+
+1. Patch known exploited vulnerabilities in internet-facing systems.
+2. Secure VPN and firewall appliances.
+3. Change default passwords and use strong authentication.
+4. Implement multi-factor authentication.
+5. Restrict unnecessary administrative access.
+6. Segment networks to limit lateral movement.
+7. Maintain offline and immutable backups.
+8. Regularly test backup restoration.
+9. Monitor suspicious login and network activity.
+10. Protect system logs from unauthorized deletion.
+
+## 9. Incident Response Recommendations
+
+If an organization suspects a Gunra infection, it should:
+
+1. Activate its incident response process.
+2. Isolate affected systems where appropriate.
+3. Preserve logs and other forensic evidence.
+4. Investigate compromised accounts and network access.
+5. Identify the extent of data theft and encryption.
+6. Secure backup infrastructure.
+7. Restore systems from clean and verified backups.
+8. Coordinate with relevant cybersecurity authorities.
+
+Incident response should be performed by authorized security professionals.
+
+## 10. Analyst Assessment
+
+Gunra demonstrates the risks associated with modern ransomware operations.
+
+Its RaaS model allows affiliates to participate in attacks. Its double-extortion method increases pressure on victims because the attackers can threaten both data availability and data confidentiality.
+
+The use of vulnerable internet-facing systems and attempts to interfere with backups show why organizations need strong patch management, authentication, network segmentation and recovery planning.
+
+## 11. Conclusion
+
+Gunra is an important ransomware threat for organizations to monitor.
+
+Its activities demonstrate that ransomware defence requires more than file encryption detection. Organizations must also protect sensitive information, secure remote access, monitor network activity and maintain reliable backups.
+
+## 12. References
+
+1. CISA and FBI – #StopRansomware: Gunra Ransomware, Advisory AA26-222A, 10 August 2026:
+   https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+
+2. CISA – Joint advisory announcement:
+   https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4244745
+
+3. National Security Agency – Gunra ransomware guidance:
+   https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4567025/nsa-joins-fbi-and-others-in-releasing-guidance-to-defend-against-gunra-ransomwa/
+
+4. MITRE ATT&CK:
+   https://attack.mitre.org/
+
+**Research Note:** This report is an educational analysis based on the public CISA and FBI advisory. Technical details and IOCs should be verified against the complete advisory and its downloadable attachments.
